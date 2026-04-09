@@ -1,0 +1,10 @@
+{
+  "risk_score": 0.91,
+  "regulatory_flags": [
+    "PMLA Rule 3",
+    "RBI KYC Para 38",
+    "FIU-IND 2025 STR Trigger"
+  ],
+  "compliance_reasoning": "Pattern indicates high-risk cross-border movement with account access inconsistency and threshold breach. Escalation and STR filing criteria are met.",
+  "verdict_recommendation": "FILE_STR"
+}

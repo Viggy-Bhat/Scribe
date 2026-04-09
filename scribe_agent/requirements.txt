@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+requests
+sqlite-utils
+pandas
+reportlab
+httpx
+streamlit

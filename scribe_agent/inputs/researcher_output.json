@@ -1,0 +1,42 @@
+{
+  "case_id": "CASE-1234",
+  "customer": {
+    "customer_id": "CUST-442",
+    "name": "John Doe",
+    "country": "USA",
+    "kyc_status": "Verified"
+  },
+  "transactions": [
+    {
+      "tx_id": "TX9921",
+      "amount": 50000,
+      "currency": "USD",
+      "timestamp": "2026-04-09T10:01:00",
+      "destination_country": "Cayman Islands",
+      "transaction_type": "wire_transfer"
+    },
+    {
+      "tx_id": "TX9922",
+      "amount": 12500,
+      "currency": "USD",
+      "timestamp": "2026-04-09T10:03:00",
+      "destination_country": "Cayman Islands",
+      "transaction_type": "wire_transfer"
+    }
+  ],
+  "login_events": [
+    {
+      "ip": "185.22.10.91",
+      "location": "Romania",
+      "timestamp": "2026-04-09T09:55:00"
+    }
+  ],
+  "device_data": {
+    "device_id": "DEV-88921",
+    "device_risk_score": 0.82
+  },
+  "case_annotations": [
+    "Geo-velocity anomaly detected between usual user location and login source.",
+    "High-value transfer to offshore destination shortly after anomalous login."
+  ]
+}

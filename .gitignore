@@ -1,0 +1,71 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build and packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test and tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets and environment files
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+secrets/
+
+# Logs and runtime artifacts
+*.log
+logs/
+api.log
+dashboard.log
+
+# Local databases and generated outputs
+scribe_agent/database/*.db
+scribe_agent/outputs/*.md
+scribe_agent/outputs/*.json
+scribe_agent/outputs/*.pdf
+
+# Streamlit local settings
+.streamlit/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Node artifacts (if any frontend tooling appears)
+node_modules/
+
+# Docker overrides
+docker-compose.override.yml
