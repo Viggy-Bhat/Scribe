@@ -10,6 +10,7 @@ import streamlit as st
 
 
 API_URL_DEFAULT = "http://127.0.0.1:8000/generate-report"
+REPORTS_DIR = Path(__file__).resolve().parents[1] / "reports"
 
 
 def _prepare_payload(uploaded: dict) -> dict:
@@ -68,15 +69,24 @@ def main() -> None:
         for event in data.get("timeline", []):
             st.markdown(f"- **{event.get('time', '--:--')}**: {event.get('event', '')}")
 
-        st.subheader("Generated SAR Report")
-        st.markdown(data.get("report_markdown", ""))
+        st.subheader("Final Compliance Report")
+        st.info("Report output format is PDF only.")
 
-        st.download_button(
-            "Download SAR Markdown",
-            data.get("report_markdown", ""),
-            file_name=f"{data.get('case_id', 'case')}_sar_report.md",
-            mime="text/markdown",
-        )
+        pdf_file_name = data.get("pdf_file_name") or f"{data.get('case_id', 'case')}_sar_report.pdf"
+        pdf_path = REPORTS_DIR / pdf_file_name
+        if pdf_path.exists():
+            pdf_bytes = pdf_path.read_bytes()
+            st.download_button(
+                "Download SAR PDF",
+                pdf_bytes,
+                file_name=pdf_file_name,
+                mime="application/pdf",
+            )
+        else:
+            st.warning(
+                "PDF file was not found in the local reports folder. "
+                "Ensure wkhtmltopdf is installed and the API has generated the PDF."
+            )
 
 
 if __name__ == "__main__":

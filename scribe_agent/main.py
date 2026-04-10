@@ -52,7 +52,7 @@ def generate_report(payload: GenerateReportRequest) -> GenerateReportResponse:
         case = result["case"]
         return GenerateReportResponse(
             case_id=case.case_id,
-            report_markdown=result["report_markdown"],
+            pdf_file_name=f"{case.case_id}_sar_report.pdf",
             risk_score=case.risk_score,
             verdict=case.verdict_recommendation,
             timeline=result["timeline"],

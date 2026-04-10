@@ -8,7 +8,7 @@ It integrates three logical agents in a pipeline:
 2. Regulatory Risk Assessor (Compliance Agent): computes AML risk and recommendation.
 3. Scribe Agent: synthesizes evidence and compliance analysis into audit-ready STR/SAR reports using a local LLM via Ollama.
 
-The implementation in this repository is production-oriented and demo-ready, with a FastAPI backend, SQLite persistence, Streamlit dashboard, load testing utilities, and structured observability.
+The implementation in this repository is production-oriented and demo-ready, with a FastAPI backend, SQLite persistence, Streamlit dashboard, PDF report generation, load testing utilities, and structured observability.
 
 ## Key Features
 
@@ -18,6 +18,7 @@ The implementation in this repository is production-oriented and demo-ready, wit
 - Report normalization and structure validation guardrails.
 - Auto-repair path and human-review status fallback.
 - Versioned report persistence in SQLite.
+- PDF-only final report output with no markdown file artifact.
 - API endpoints for report generation, health, and metrics.
 - Streamlit dashboard for visual demos.
 - CLI demo scripts for end-to-end showcase.
@@ -47,7 +48,7 @@ Synthetic Data + APIs
 -> Researcher Agent (context builder)
 -> Compliance Agent (risk scoring + regulatory reasoning)
 -> Scribe Agent (local Gemma reasoning + deterministic templating)
--> STR/SAR report markdown + JSON
+-> STR/SAR report PDF + JSON
 -> SQLite persistence + API retrieval/metrics
 -> Streamlit dashboard demo
 
@@ -139,8 +140,8 @@ python demo_pipeline.py
 
 Generated report artifacts:
 
-- `scribe_agent/reports/CASE-xxxx_sar_report.md` (intermediate markdown)
 - `scribe_agent/reports/CASE-xxxx_sar_report.pdf` (final compliance report)
+- `scribe_agent/outputs/report.json` (structured report data)
 
 ## 6) Run Streamlit Dashboard
 
@@ -180,7 +181,7 @@ python scripts/load_test.py --cases 20
 
 ## Report Quality Guardrails
 
-- Deterministic final markdown assembly in Python.
+- Deterministic final report assembly in Python.
 - Enforced section ordering and uniqueness.
 - Validation checks for missing/duplicate/nested headings.
 - Repair path and human-review fallback for invalid generations.
@@ -203,7 +204,21 @@ Then use:
 - End-to-end local generation is operational.
 - Health endpoint and metrics endpoint are operational.
 - SQLite persistence is operational with report versioning and validation status tracking.
-- Streamlit visualization is operational.
+- Streamlit visualization is operational and downloads the PDF report.
+- Reports are generated locally as PDF plus JSON, with no markdown file saved to disk.
+
+## What The App Can Do
+
+- Ingest researcher and compliance payloads from JSON.
+- Validate and merge the payloads into a structured investigation case.
+- Generate a timeline from transactions and login events.
+- Build a compliance report using a local Ollama model.
+- Validate report structure and auto-repair malformed generations when possible.
+- Persist report metadata to SQLite for audit and metrics.
+- Produce a styled PDF report and structured JSON output.
+- Serve the workflow through a FastAPI endpoint and a Streamlit dashboard.
+- Expose health and metrics endpoints for monitoring.
+- Run a demo pipeline and load test script from the command line.
 
 ## License
 

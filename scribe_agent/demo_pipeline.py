@@ -53,7 +53,9 @@ def main() -> None:
     )
 
     print("Report generated successfully")
-    print("\n" + result["report_markdown"])
+    case_id = result["case"].case_id
+    pdf_path = settings.reports_output_dir / f"{case_id}_sar_report.pdf"
+    print(f"PDF report saved to: {pdf_path}")
 
 
 if __name__ == "__main__":

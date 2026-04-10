@@ -57,7 +57,7 @@ class GenerateReportRequest(BaseModel):
 
 class GenerateReportResponse(BaseModel):
     case_id: str
-    report_markdown: str
+    pdf_file_name: str
     risk_score: float
     verdict: str
     timeline: list[dict[str, str]]

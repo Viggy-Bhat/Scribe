@@ -10,6 +10,17 @@ import markdown
 import pdfkit
 
 
+def _normalize_wkhtmltopdf_path(path_value: str) -> str:
+    """Convert Git Bash style /c/... paths into Windows C:/... paths."""
+
+    value = path_value.strip().strip('"').strip("'")
+    if re.match(r"^/[a-zA-Z]/", value):
+        drive = value[1].upper()
+        remainder = value[2:]
+        return f"{drive}:{remainder}"
+    return value
+
+
 def _extract_case_metadata_block(md_content: str) -> str:
     """Extract the Case Metadata section for highlighted PDF rendering."""
 
@@ -62,14 +73,10 @@ def _format_timeline_as_table(html_content: str) -> str:
     return html_content.replace(match.group(1), f"<h2>Investigation Timeline</h2>{table_html}")
 
 
-def generate_pdf_from_markdown(md_file_path: str | Path, output_pdf_path: str | Path) -> None:
-    """Generate a professionally styled PDF from markdown report content."""
+def _render_pdf(md_content: str, output_pdf_path: str | Path) -> None:
+    """Render a styled PDF from markdown text content."""
 
-    md_path = Path(md_file_path)
     pdf_path = Path(output_pdf_path)
-
-    with md_path.open("r", encoding="utf-8") as handle:
-        md_content = handle.read()
 
     html_content = markdown.markdown(md_content)
     html_content = _format_timeline_as_table(html_content)
@@ -149,7 +156,7 @@ def generate_pdf_from_markdown(md_file_path: str | Path, output_pdf_path: str | 
     wkhtmltopdf_path = os.getenv("WKHTMLTOPDF_PATH")
     configuration = None
     if wkhtmltopdf_path:
-        configuration = pdfkit.configuration(wkhtmltopdf=wkhtmltopdf_path)
+        configuration = pdfkit.configuration(wkhtmltopdf=_normalize_wkhtmltopdf_path(wkhtmltopdf_path))
 
     try:
         pdfkit.from_string(styled_html, str(pdf_path), configuration=configuration)
@@ -158,3 +165,18 @@ def generate_pdf_from_markdown(md_file_path: str | Path, output_pdf_path: str | 
             "wkhtmltopdf is required for PDF generation. Install it from https://wkhtmltopdf.org/downloads.html "
             "or set WKHTMLTOPDF_PATH to the executable path."
         ) from exc
+
+
+def generate_pdf_from_markdown(md_file_path: str | Path, output_pdf_path: str | Path) -> None:
+    """Generate a PDF from a markdown file path."""
+
+    md_path = Path(md_file_path)
+    with md_path.open("r", encoding="utf-8") as handle:
+        md_content = handle.read()
+    _render_pdf(md_content, output_pdf_path)
+
+
+def generate_pdf_from_markdown_text(md_content: str, output_pdf_path: str | Path) -> None:
+    """Generate a PDF directly from markdown text (no markdown file on disk)."""
+
+    _render_pdf(md_content, output_pdf_path)

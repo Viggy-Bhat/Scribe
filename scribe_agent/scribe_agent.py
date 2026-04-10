@@ -21,7 +21,7 @@ from utils.report_formatter import (
     normalize_report_structure,
     validate_report_structure,
 )
-from utils.pdf_generator import generate_pdf_from_markdown
+from utils.pdf_generator import generate_pdf_from_markdown_text
 from utils.structured_logging import log_event
 from utils.timeline_builder import build_timeline
 
@@ -217,14 +217,10 @@ class ScribeAgent:
         reports_dir = self.settings.reports_output_dir
         reports_dir.mkdir(parents=True, exist_ok=True)
 
-        report_path = reports_dir / f"{case_id}_sar_report.md"
         pdf_path = reports_dir / f"{case_id}_sar_report.pdf"
 
-        self.logger.info("Persisting markdown report to %s", report_path)
-        report_path.write_text(markdown_report, encoding="utf-8")
-
         self.logger.info("Generating PDF report to %s", pdf_path)
-        generate_pdf_from_markdown(report_path, pdf_path)
+        generate_pdf_from_markdown_text(markdown_report, pdf_path)
 
         self.logger.info("Persisting JSON report to %s", self.settings.output_json_path)
         self.settings.output_json_path.parent.mkdir(parents=True, exist_ok=True)
