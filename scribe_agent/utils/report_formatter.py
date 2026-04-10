@@ -83,6 +83,30 @@ def _extract_json_object(report_text: str) -> dict[str, str] | None:
     return None
 
 
+def _extract_markdown_section(report_text: str, section_title: str) -> str | None:
+    """Extract markdown section body for a specific section title."""
+
+    pattern = rf"^##\s+{re.escape(section_title)}\s*$"
+    lines = report_text.splitlines()
+    start_index = None
+    for index, line in enumerate(lines):
+        if re.match(pattern, line.strip(), flags=re.IGNORECASE):
+            start_index = index + 1
+            break
+
+    if start_index is None:
+        return None
+
+    collected: list[str] = []
+    for line in lines[start_index:]:
+        if line.strip().startswith("## "):
+            break
+        collected.append(line)
+
+    text = _clean_section_text("\n".join(collected))
+    return text or None
+
+
 def normalize_report_structure(report_text: str) -> dict[str, str]:
     """Normalize model output into structured narrative fields.
 
@@ -94,8 +118,23 @@ def normalize_report_structure(report_text: str) -> dict[str, str]:
 
     parsed = _extract_json_object(report_text)
     cleaned_text = _clean_section_text(report_text)
+    section_summary = _extract_markdown_section(report_text, "Investigation Summary")
+    section_evidence = _extract_markdown_section(report_text, "Evidence Collected")
+    section_regulatory = _extract_markdown_section(report_text, "Regulatory Risk Analysis")
+    section_recommendation = _extract_markdown_section(report_text, "Final Compliance Recommendation")
 
     def field(*names: str, fallback: str) -> str:
+        section_map = {
+            "investigation_summary": section_summary,
+            "evidence_explanation": section_evidence,
+            "regulatory_risk_analysis": section_regulatory,
+            "final_compliance_recommendation": section_recommendation,
+        }
+        for name in names:
+            section_value = section_map.get(name)
+            if section_value:
+                return section_value
+
         if parsed:
             for name in names:
                 value = parsed.get(name)

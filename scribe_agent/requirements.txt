@@ -8,3 +8,5 @@ pandas
 reportlab
 httpx
 streamlit
+markdown
+pdfkit

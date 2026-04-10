@@ -21,6 +21,7 @@ class Settings:
     researcher_input_path: Path = project_root / "inputs" / "researcher_output.json"
     compliance_input_path: Path = project_root / "inputs" / "compliance_output.json"
     prompt_template_path: Path = project_root / "prompts" / "scribe_master_prompt.txt"
+    reports_output_dir: Path = project_root / "reports"
     output_markdown_path: Path = project_root / "outputs" / "sar_report.md"
     output_json_path: Path = project_root / "outputs" / "sar_report.json"
     output_pdf_path: Path = project_root / "outputs" / "sar_report.pdf"

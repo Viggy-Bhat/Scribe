@@ -18,10 +18,10 @@ from schemas import InvestigationCase
 from utils.report_formatter import (
     generate_json_report,
     generate_markdown_report,
-    generate_pdf_report,
     normalize_report_structure,
     validate_report_structure,
 )
+from utils.pdf_generator import generate_pdf_from_markdown
 from utils.structured_logging import log_event
 from utils.timeline_builder import build_timeline
 
@@ -213,20 +213,25 @@ class ScribeAgent:
     ) -> None:
         """Persist report artifacts to configured output files."""
 
-        self.logger.info("Persisting markdown report to %s", self.settings.output_markdown_path)
-        self.settings.output_markdown_path.parent.mkdir(parents=True, exist_ok=True)
-        self.settings.output_markdown_path.write_text(markdown_report, encoding="utf-8")
+        case_id = str(json_report["case_id"])
+        reports_dir = self.settings.reports_output_dir
+        reports_dir.mkdir(parents=True, exist_ok=True)
+
+        report_path = reports_dir / f"{case_id}_sar_report.md"
+        pdf_path = reports_dir / f"{case_id}_sar_report.pdf"
+
+        self.logger.info("Persisting markdown report to %s", report_path)
+        report_path.write_text(markdown_report, encoding="utf-8")
+
+        self.logger.info("Generating PDF report to %s", pdf_path)
+        generate_pdf_from_markdown(report_path, pdf_path)
 
         self.logger.info("Persisting JSON report to %s", self.settings.output_json_path)
         self.settings.output_json_path.parent.mkdir(parents=True, exist_ok=True)
         self.settings.output_json_path.write_text(json.dumps(json_report, indent=2), encoding="utf-8")
 
-        if self.settings.generate_pdf:
-            self.logger.info("Persisting PDF report to %s", self.settings.output_pdf_path)
-            generate_pdf_report(markdown_report=markdown_report, output_path=self.settings.output_pdf_path)
-
         self.persist_report_to_db(
-            case_id=str(json_report["case_id"]),
+            case_id=case_id,
             risk_score=float(json_report["risk_score"]),
             verdict=str(json_report["verdict_recommendation"]),
             report_version="v2.0",

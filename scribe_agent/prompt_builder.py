@@ -34,11 +34,9 @@ def build_full_prompt(template: str, payload_json: str) -> str:
         "### Investigation Payload\n"
         f"{payload_json}\n\n"
         "### Output Rules\n"
-        "- Return ONLY a JSON object.\n"
-        "- Do not generate Markdown headings or section titles.\n"
-        "- Do not wrap the JSON in code fences.\n"
-        "- Use exactly these keys: investigation_summary, evidence_explanation, regulatory_risk_analysis, final_compliance_recommendation.\n"
-        "- Keep each value concise, factual, and grounded in the payload.\n"
+        "- Return markdown only.\n"
+        "- Do not include draft notes, reasoning steps, or alternate versions.\n"
+        "- Use this exact section order and include each section once: Case Metadata, Customer Profile, Investigation Summary, Evidence Collected, Transaction Details, Device Risk Signals, Login Activity, Regulatory Risk Analysis, Risk Score Assessment, Verdict Recommendation, Investigation Timeline, Final Compliance Recommendation.\n"
         "- Do not invent facts beyond the payload."
     )
 

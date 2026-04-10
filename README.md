@@ -69,6 +69,24 @@ source .venv/Scripts/activate
 pip install -r scribe_agent/requirements.txt
 ```
 
+Install PDF conversion dependency in the same environment:
+
+```bash
+pip install pdfkit markdown
+```
+
+Install wkhtmltopdf:
+
+- Mac: `brew install wkhtmltopdf`
+- Ubuntu: `sudo apt install wkhtmltopdf`
+- Windows: download and install from https://wkhtmltopdf.org/downloads.html
+
+Optional on Windows if not on PATH:
+
+```bash
+export WKHTMLTOPDF_PATH="/c/Program Files/wkhtmltopdf/bin/wkhtmltopdf.exe"
+```
+
 ## 2) Ollama Setup
 
 ```bash
@@ -118,6 +136,11 @@ cd /c/Users/Asus/OneDrive/Desktop/scribe/scribe_agent
 source /c/Users/Asus/OneDrive/Desktop/scribe/.venv/Scripts/activate
 python demo_pipeline.py
 ```
+
+Generated report artifacts:
+
+- `scribe_agent/reports/CASE-xxxx_sar_report.md` (intermediate markdown)
+- `scribe_agent/reports/CASE-xxxx_sar_report.pdf` (final compliance report)
 
 ## 6) Run Streamlit Dashboard
 

@@ -57,6 +57,8 @@ scribe_agent/database/*.db
 scribe_agent/outputs/*.md
 scribe_agent/outputs/*.json
 scribe_agent/outputs/*.pdf
+scribe_agent/reports/*.md
+scribe_agent/reports/*.pdf
 
 # Streamlit local settings
 .streamlit/
